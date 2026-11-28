@@ -1,11 +1,15 @@
 // import Header from "../components/Header";
 
-import { Hamburger } from "lucide-react";
-import { useState } from "react";
+// import { Hamburger } from "lucide-react";
+import { useEffect, useState } from "react";
 import Product from "../components/Product";
+import type { ProductType } from "../types/Product";
+// import { error } from "console";
 
 const Home = () => {
   const [category, setCategory] = useState("Hamburguer");
+
+  const [products, setProducts] = useState<ProductType[]>([]);
 
   const handleChangeCategory = (nweCategory: string) => {
     setCategory(nweCategory);
@@ -25,7 +29,23 @@ const Home = () => {
     }
   };
 
-  console.log(category);
+  // 02:40 min AULA 79
+  const getProduct = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/get-products");
+
+      const data = await response.json();
+      console.log(data);
+      setProducts(data);
+    } catch (erro) {
+      //(Internal Server Error)
+      console.log("Erro");
+    }
+  };
+
+  useEffect(() => {
+    getProduct();
+  }, []);
 
   return (
     <div className="mx-auto w-full p-3 text-white md:w-[737px] md:px-0">
@@ -54,10 +74,16 @@ const Home = () => {
 
       <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
       <div className="flex flex-col gap-2 md:gap-4">
-        <Product />
-        <Product />
-        <Product />
-        <Product />
+        {products.map((product) => (
+          <Product
+            id={product.id}
+            description={product.description}
+            img={product.img}
+            name={product.name}
+            price={product.price}
+            key={product.id}
+          />
+        ))}
       </div>
     </div>
   );

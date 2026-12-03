@@ -35,7 +35,7 @@ const Home = () => {
       const response = await fetch("http://localhost:3000/get-products");
 
       const data = await response.json();
-      console.log(data);
+      // console.log(data);
       setProducts(data);
     } catch (erro) {
       //(Internal Server Error)

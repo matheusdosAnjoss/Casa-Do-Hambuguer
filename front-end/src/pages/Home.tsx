@@ -2,7 +2,7 @@
 
 // import { Hamburger } from "lucide-react";
 import { useEffect, useState } from "react";
-import Product from "../components/Product";
+import { Product } from "../components/Product";
 import type { ProductType } from "../types/Product";
 // import { error } from "console";
 
@@ -43,6 +43,11 @@ const Home = () => {
     }
   };
 
+  const filterProduct = products.filter((product) => {
+    return product.category === category;
+  })
+
+
   useEffect(() => {
     getProduct();
   }, []);
@@ -58,32 +63,34 @@ const Home = () => {
         </div>
 
         <div
-          className={getCategotyClass("Bebidas")}
-          onClick={() => handleChangeCategory("Bebidas")}
+          className={getCategotyClass("Bebida")}
+          onClick={() => handleChangeCategory("Bebida")}
         >
-          Bebidas
+          Bebida
         </div>
 
         <div
-          className={getCategotyClass("Porções")}
-          onClick={() => handleChangeCategory("Porções")}
+          className={getCategotyClass("Porção")}
+          onClick={() => handleChangeCategory("Porção")}
         >
-          Porções
+          Porção
         </div>
       </div>
 
       <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
       <div className="flex flex-col gap-2 md:gap-4">
-        {products.map((product) => (
+        {filterProduct.map((product) => (
           <Product
             id={product.id}
             description={product.description}
             img={product.img}
             name={product.name}
             price={product.price}
+            category={product.category}
             key={product.id}
           />
         ))}
+        {filterProduct.length === 0 && <p>Não há produtos desta categoria!</p>} 
       </div>
     </div>
   );

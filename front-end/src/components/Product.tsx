@@ -11,8 +11,52 @@ export const Product = ({
   price,
   img,
   category,
+  setProducts,
 }: ProductType) => {
   const { user } = useContext(UserContext);
+
+  const handDeleteProduct = async (id: string) => {
+    try {
+      if (!id) {
+        console.log("ID não encontrado");
+        return;
+      }
+
+      const response = await fetch(
+        `http://localhost:3000/delete-product/${id}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
+
+      const data = await response.json();
+      console.log(data);
+
+      if (!response.ok) {
+        console.log("Erro ao realizar a requisição");
+        return;
+      }
+
+      getProduct();
+    } catch (error) {
+      console.log(error);
+      return;
+    }
+  };
+
+  const getProduct = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/get-products");
+
+      const data = await response.json();
+      // console.log(data);
+      setProducts(data);
+    } catch (erro) {
+      //(Internal Server Error)
+      console.log("Erro");
+    }
+  };
 
   return (
     <div className="">
@@ -28,7 +72,7 @@ export const Product = ({
             {user?.admin && (
               <div
                 className="flex cursor-pointer items-center rounded-md border-1 px-2 text-xs text-red-500 uppercase"
-                onClick={() => alert(id)}
+                onClick={() => handDeleteProduct(id)}
               >
                 Deletar
               </div>
@@ -47,4 +91,3 @@ export const Product = ({
     </div>
   );
 };
-

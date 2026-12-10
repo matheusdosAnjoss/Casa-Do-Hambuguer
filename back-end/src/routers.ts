@@ -11,6 +11,7 @@ router.post("/register", register);
 router.get("/me", authMiddleware, auth);
 router.post("/logout", authMiddleware, logout);
 
+
 // Rota de produto
 router.get("/get-products", getProducts);
-router.delete("/delete-product/:id", deleteProduct);
+router.delete("/delete-product/:id", authMiddleware, deleteProduct);
